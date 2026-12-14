@@ -3,11 +3,11 @@
   const S0 = SEG(7).start, row_ = 6;
   const A = st(0, row_), B = st(1, row_);
   const wa = G(world, A.x, A.y), wb = G(world, B.x, B.y);
-  enter(7, { cx: A.cx, cy: A.cy - 70 }, 1.0);
+  enter(7, { cx: A.cx, cy: A.cy - 70 }, 1.0, .8);
   // ---- A 整套图（7.1-7.4）：主会话 + 六子会话各带 worktree，小活派给 sub agent / team，底下共用记忆索引和规矩文件 ----
   const t1 = T(7, "大活拆成子会话", -0.3) ;
   const main = tab(wa, 800, 150, 320, 90, "主会话", { tone: "accent", active: true });
-  pop(main, S0 + .1, { from: .5, dy: -40 });
+  pop(main, S0 + .05, { from: .5, dy: -40 });
   const kids = [0, 1, 2, 3, 4, 5].map((i) => {
     const x = 100 + i * 290;
     const ln = P(wa, `M960 240 V300 H${x + 130} V360`, "lnB"); draw(ln, t1 + i * .18, .45);

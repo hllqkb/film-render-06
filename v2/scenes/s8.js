@@ -175,4 +175,7 @@
   for (let i = 0; i < 6; i++) { const x = 560 + (i % 3) * 430, y = 370 + Math.floor(i / 3) * 250; const pp = pill(B5, x + 230, y + 130, "会话 " + (i + 1), { size: 28, tone: "blue", h: 46 }); pop(pp, C("5.10", .05 + i * .14), { from: .4, dy: -20 }); }
   const dA = doc(D6, 1000, 690, 110, 140, { lines: 3 }), dB = doc(D6, 1180, 690, 110, 140, { tone: "accent", lines: 3 });
   pop(dA, C("6.17", .3), { from: .4, dy: 30 }); pop(dB, C("6.17", .4), { from: .4, dy: 30 }); moveTo(dB, C("6.17", .6), .6, -180, 0); out(dB, C("6.17", .8), .25, { to: 0 }); draw(checkPath(D6, 1060, 650, "okp", 1.5), C("6.17", .88), .3);
+  // 6 -> 7 过渡：第 6 段的站点在镜头走到一半时再淡出，不留半截东西
+  tl.to([A6, B6, C6], { opacity: 0, duration: .4, ease: ease.leave }, C("6.14", .5));
+  tl.to(D6, { opacity: 0, duration: .3, ease: ease.leave }, SEG(7).start + .2);
 })();
