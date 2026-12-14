@@ -11,7 +11,7 @@
   tline(mw, 0, "这个活能拆成几块", S0 + .9, .9);
   const pa = pill(wa, 140, 780, "sub agent", { size: 38, tone: "blue", h: 72 }); pop(pa, T(4, "sub agent", -0.3), { from: .4, dy: 40 });
   const pb = pill(wa, 450, 780, "agent team", { size: 38, tone: "accent", h: 72 }); pop(pb, T(4, "agent team", -0.3), { from: .4, dy: 40 });
-  hl(wa, 120, 770, 280, 92, T(4, "很直接", -0.2), 1.6, 36);
+  hl(wa, 120, 770, 280, 92, T(4, "很干脆", -0.2), 1.6, 36);
   tline(mw, 1, "最后只要一份报告", T(4, "一份报告", -1.6), .9);
   const t4 = T(4, "各干各的", -0.8);
   const subs = [0, 1, 2].map((i) => {
@@ -56,7 +56,7 @@
   const c87 = pill(it.r, 170, 20, "87 列", { size: 36, tone: "accent", h: 62 }); 
   pop(c87, rulerT - 1.0, { from: .4, dy: -20 });
   // 分窗格：主窗格缩窄，teammate 窗格滑入
-  const t12 = T(4, "分出窗格", -0.5);
+  const t12 = T(4, "分窗格", -0.5);
   tl.to(pane0.a, { scaleX: .46, transformOrigin: "0px 270px", duration: .8, ease: ease.camera }, t12);
   tl.to(c87.a, { x: -240, duration: .8, ease: ease.camera }, t12);
   const tm = ["teammate 1", "teammate 2"].map((n, i) => {
@@ -77,7 +77,7 @@
   pop(tok, T(4, "更费token", -0.6), { from: .3, dy: 40 }); camShake(T(4, "更费token", -0.6) + .4, 5);
 
   // ---- C 事故：teammate 被关 + 规矩（4.16-4.24） ----
-  const t16 = T(4, "踩过一个坑", -0.3);
+  const t16 = T(4, "踩过坑", -0.3);
   cam(t16 - .3, t16 + 1.4, { cx: Cc.cx, cy: Cc.cy }, 1.0, ease.camera, .4);
   const tms = [0, 1].map((i) => { const c = win(wc, 120 + i * 560, 180, 520, 300, ["teammate 1", "teammate 2"][i]); pop(c, t16 + .1 + i * .2, { from: .6, dy: 60 }); tline(c, 0, "待命中", t16 + .6, .4, { cls: "wg" }); return c; });
   const t18 = T(4, "顺手把两个", -0.2);
@@ -89,7 +89,7 @@
   tline(err, 0, "@teammate 1", t20 + .5, .4); tline(err, 1, "叫不到", t20 + 1.1, .4, { cls: "wa", prompt: false });
   const t21 = T(4, "上下文", -0.8);
   [0, 1, 2].forEach((i) => { const d = doc(wc, 140 + i * 160, 600, 120, 160, { lines: 3 }); dropIn(d, t21 + i * .12, 200, .35); out(d, t21 + 1.0 + i * .15, .4, { dy: 120, to: .3 }); });
-  const t22 = T(4, "立了规矩", -0.3);
+  const t22 = T(4, "定死了", -0.3);
   cam(t22, t22 + 1.2, { cx: Cc.cx + 300, cy: Cc.cy + 180 }, 1.0);
   const rl = paper(wc, 700, 560, 1000, 300, "规矩", { tone: "accent" });
   pop(rl, t22 + .2, { from: .6, dy: 100 });

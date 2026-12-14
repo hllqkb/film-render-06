@@ -31,7 +31,7 @@
   tline(ses, 0, "已加载", tf + 1.2, .4, { cls: "wg" });
 
   // ---- B 膨胀的索引：157 行 / 29KB 超过截断线（6.5-6.8） ----
-  const t5 = T(6, "膨胀", -0.8);
+  const t5 = T(6, "涨到了", -0.8);
   cam(t5 - .3, t5 + 1.4, { cx: B.cx, cy: B.cy }, 1.0, ease.camera, .4);
   const base = 820, H = 560;
   const axis = P(wb, `M160 ${base} H1700`, "ln"); draw(axis, t5, .5);
@@ -74,14 +74,14 @@
   const ruler = P(wc, "M780 500 H1480 M780 488 V512 M1480 488 V512", "lnA"); draw(ruler, t10 + .5, .6);
   const sub = paper(wc, 1520, 350, 380, 200, "子索引", { tone: "blue" }); pop(sub, T(6, "子索引", -0.5), { from: .6, dx: 200 });
   const low = comp(wc, 780, 520, 470, 70); R(low.r, 0, 0, 470, 70, "paper", 14); TX(low.r, 24, 48, "低频的内容", 34, "t", "start"); pop(low, T(6, "低频", -0.3), { from: .7, dx: -200 });
-  moveTo(low, T(6, "放进子索引", 0), .8, 250, -130); out(low, T(6, "放进子索引", 0) + .9, .3, { to: .5 });
+  moveTo(low, T(6, "收进子索引", 0), .8, 250, -130); out(low, T(6, "收进子索引", 0) + .9, .3, { to: .5 });
   const t11 = T(6, "挪走", -0.8);
   const dup = comp(wc, 780, 640, 470, 70); R(dup.r, 0, 0, 470, 70, "paper", 14); TX(dup.r, 24, 48, "已写进全局规矩文件的条目", 30, "t", "start"); pop(dup, t11, { from: .7, dx: -200 });
   const gl = comp(wc, 1520, 600, 380, 190); R(gl.r, 0, 0, 380, 190, "winL", 18); TX(gl.r, 190, 110, "全局规矩文件", 38, "t"); pop(gl, t11 + .2, { from: .6, dx: 200 });
   moveTo(dup, t11 + .9, .8, 250, -50); out(dup, t11 + 1.7, .3, { to: .5 });
 
   // ---- D 全局规矩文件怎么分流，一个真身（6.12-6.19） ----
-  const t12 = T(6, "只写每个会话", -0.5);
+  const t12 = T(6, "每个会话必守", -0.5);
   cam(t12 - .3, t12 + 1.4, { cx: D.cx, cy: D.cy }, 1.0, ease.camera, .4);
   const g = paper(wd, 760, 330, 640, 300, "全局规矩文件", { tone: "ink" });
   pop(g, t12 + .1, { from: .6, dy: 70 });

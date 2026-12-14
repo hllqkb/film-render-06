@@ -14,7 +14,7 @@
     const k = tab(wa, x, 360, 260, 76, "子会话 " + (i + 1), { tone: "blue" }); pop(k, t1 + .25 + i * .18, { from: .4, dy: -30 });
     return { x, k };
   });
-  const t2 = T(7, "独立的worktree", -0.5);
+  const t2 = T(7, "各领独立worktree", -0.5);
   kids.forEach(({ x }, i) => {
     const f = folder(wa, x + 10, 480, 240, 110, "", { tone: "ink" }); TX(f.r, 120, 74, "worktree", 30, "t");
     const ln = P(wa, `M${x + 130} 436 V480`, "lnB"); draw(ln, t2 + i * .12, .25);
@@ -24,7 +24,7 @@
   const sa = pill(wa, 1250, 56, "sub agent", { size: 34, tone: "soft", h: 62 }), tm = pill(wa, 1480, 56, "team", { size: 34, tone: "soft", h: 62 });
   pop(sa, t3, { from: .4, dx: 80 }); pop(tm, t3 + .2, { from: .4, dx: 80 });
   [sa, tm].forEach((p, i) => { const ln = P(wa, `M1120 195 L${1250 + i * 230 + 60} 118`, "lnS"); draw(ln, t3 + .1 + i * .2, .4); });
-  const t4 = T(7, "共用一套", -0.6);
+  const t4 = T(7, "共用不超长", -0.6);
   cam(t4, t4 + 1.0, { cx: A.cx, cy: A.cy + 60 }, .98);
   const mi = paper(wa, 360, 680, 560, 190, "记忆索引", { tone: "accent" }), rf = paper(wa, 1060, 680, 560, 190, "规矩文件", { tone: "ink" });
   pop(mi, t4, { from: .6, dy: 100 }); pop(rf, t4 + .2, { from: .6, dy: 100 });
@@ -37,7 +37,7 @@
   cam(t5 - .3, t5 + 1.4, { cx: B.cx, cy: B.cy }, 1.0, ease.camera, .4);
   const file = win(wb, 360, 180, 1200, 600, "全局规矩文件 / 记忆文件", { light: true });
   pop(file, t5 + .1, { from: .7, dy: 80 });
-  const t8 = T(7, "重复写了两遍", -0.6);
+  const t8 = T(7, "写重了两遍", -0.6);
   const hl = [0, 4].map((i) => { const h = comp(file.body, 30, 52 + i * 74, 1140, 70); R(h.r, 0, 0, 1140, 70, "hiA", 12); pop(h, t8 + i * .15, { from: .95 }); return h; });
   const rows = ["规矩 · 先搜再改", "规矩 · 每次改规矩前先搜", "规矩 · 一个真身", "规矩 · 硬约束交钩子", "规矩 · 先搜再改"];
   rows.forEach((s, i) => { typed(file.body, 50, 90 + i * 74, s, 38, "t", t5 + .6 + i * .75, .6); P(file.body, `M40 ${114 + i * 74} H1160`, "rowline"); });

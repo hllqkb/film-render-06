@@ -9,12 +9,12 @@
   enter(3, { cx: A.cx, cy: A.cy }, 1.0);
   const big1 = paper(wa, 560, 190, 820, 480, "一件大活", { tone: "ink" });
   pop(big1, S0 + .1, { from: .7, dy: 80 });
-  const tk = T(3, "单独算作", -0.2);
+  const tk = T(3, "能单独算任务", -0.2);
   const b1 = pill(big1.body, 40, 40, "能单独成一个任务", { size: 36, tone: "blue", h: 70 });
   pop(b1, tk, { from: .4, dy: 30 });
   const b2 = pill(big1.body, 40, 150, "能单独提 PR", { size: 36, tone: "green", h: 70 });
   pop(b2, T(3, "单独提PR", -0.5), { from: .4, dy: 30 });
-  const t3 = T(3, "另开子会话", -0.4);
+  const t3 = T(3, "一律开子会话", -0.4);
   moveTo(big1, t3 - .3, .8, -440, 0);
   const sub = win(wa, 1060, 170, 700, 380, "子会话");
   pop(sub, t3 + .2, { from: .6, dx: -300, dy: 40 });
@@ -48,14 +48,13 @@
   const kids = [0, 1, 2, 3, 4, 5].map((i) => {
     const x = 1000 + (i % 3) * 290, y = 700 + Math.floor(i / 3) * 110;
     const t = tab(wb, x, y, 260, 80, "子会话 " + (i + 1), { tone: "blue" });
-    // 第一排线直接落在胶囊上边缘；第二排线从胶囊之间的缝里下去，不压第一排的字
-    const gx = 985 + (i % 3) * 290;
-    const ln = P(wb, i < 3 ? `M1370 670 L${x + 130} ${y}` : `M1370 670 L${gx} 688 V ${y - 14} L${x + 130} ${y}`, "lnB"); draw(ln, t6 + i * .1, .4);
+    // 细线：第一排从总线垂到胶囊上边缘，第二排从上一排胶囊下边缘短短接下来，不穿过任何字
+    const ln = P(wb, i < 3 ? `M1370 670 V686 H${x + 130} V${y}` : `M${x + 130} ${y - 30} V${y}`, "lnBt"); draw(ln, t6 + i * .1, .4);
     pop(t, t6 + .2 + i * .1, { from: .4, dy: -30 });
     return t;
   });
   const probe = pill(wb, 1180, 60, "先自己摸一块底", { size: 34, tone: "soft", h: 62 });
-  pop(probe, T(3, "摸了一块底", -0.4), { from: .4, dy: -30 });
+  pop(probe, T(3, "摸一块底", -0.4), { from: .4, dy: -30 });
 
   // ---- C 任务卡（3.7-3.9），再接覆盖表（3.10-3.11） ----
   const t7 = T(3, "任务卡", -0.4);
@@ -85,7 +84,7 @@
   const nf = TX(tb.r, 690, 124 + 2 * 80, "没找到", 36, "a", "middle"); showAt(nf, T(3, "没找到多少", -0.2));
 
   // ---- D 没找到被推翻（3.12-3.15） ----
-  const t12 = T(3, "没找到", 0) > T(3, "推翻", 0) ? T(3, "总结里写着", 0) : T(3, "总结里写着", 0);
+  const t12 = T(3, "没找到", 0) > T(3, "推翻", 0) ? T(3, "总结写着", 0) : T(3, "总结写着", 0);
   cam(t12 - .3, t12 + 1.3, { cx: D.cx, cy: D.cy }, 1.0, ease.camera, .35);
   const sm = paper(wd, 160, 150, 840, 330, "总结", { tone: "ink" });
   pop(sm, t12 + .1, { from: .7, dy: 60 });
@@ -104,11 +103,11 @@
     return f;
   });
   const ck1 = checkPath(wd, 1130, 360, "okp", 1.4); draw(ck1, t13 + .5, .3);
-  const t14 = T(3, "只要写没有", -0.2);
+  const t14 = T(3, "写没有", -0.2);
   const rule = paper(wd, 560, 520, 980, 330, "写「没有」之前", { tone: "accent" });
   pop(rule, t14, { from: .6, dy: 110 });
   row(rule.body, 40, 70, 900, "搜过哪些词", 44, "t"); row(rule.body, 40, 170, 900, "查过哪些地方", 44, "t");
-  [0, 1].forEach((i) => draw(checkPath(rule.body, 800, 52 + i * 100, "okp", 1.3), T(3, "必须写清", 0) + i * .4, .3));
+  [0, 1].forEach((i) => draw(checkPath(rule.body, 800, 52 + i * 100, "okp", 1.3), T(3, "必须列清", 0) + i * .4, .3));
   cam(t14 - .2, t14 + 1.0, { cx: D.cx + 420, cy: D.cy + 140 }, 1.0);
 
   // ---- E 第二轮复查（3.16-3.18） ----
@@ -145,8 +144,8 @@
   const t20 = T(3, "开工", -0.3);
   const tags = ["开工", "合并上线", "做完", "卡住"];
   const tg = tags.map((s, i) => { const p = pill(wf, 880, 190 + i * 80, s, { size: 34, tone: i == 3 ? "accent" : "blue", h: 64 }); pop(p, t20 + i * .5, { from: .4, dx: 200 }); moveTo(p, t20 + i * .5 + .5, .6, -380, 0); out(p, t20 + i * .5 + 1.15, .25, { to: .6 }); return p; });
-  const tl1 = tline(mw, 0, "记下了", T(3, "记下来", -0.2), .5, { cls: "wg" });
-  const t22 = T(3, "不用向我复述", -0.3);
+  const tl1 = tline(mw, 0, "记下了", T(3, "记下就行", -0.2), .5, { cls: "wg" });
+  const t22 = T(3, "不用复述给我", -0.3);
   const me = dot(wf, 960, 700, 50, "我", "accent"); pop(me, t22 - .2, { from: .3 });
   const ln22 = arrow(wf, 520, 580, 880, 690, "lnS"); draw(ln22, t22, .4);
   const x22 = mk(wf, "path", { d: "M660 610 l60 60 m0 -60 l-60 60", class: "xp" }); draw(x22, t22 + .4, .3, ease.fall);
@@ -164,5 +163,5 @@
   const doneT = T(3, "全收尾", 0.4);
   gk.forEach((c, i) => { const dotc = c.r.querySelector("circle"); tl.to(dotc, { fill: "#1f9d73", duration: .2 }, doneT + i * .25); reactPress(c, doneT + i * .25, 6); });
   const ab = comp(wf, 1500, 590, 240, 100); shadowed(ab.r, 240, 100, 24, 6, 9); R(ab.r, 0, 0, 240, 100, "btnA", 24); TX(ab.r, 120, 66, "归档", 48, "tw");
-  pop(ab, T(3, "才能归档", -0.4), { from: .4, dy: 60 }); reactPress(ab, T(3, "才能归档", 0.5), 8);
+  pop(ab, T(3, "想归档", -0.4), { from: .4, dy: 60 }); reactPress(ab, T(3, "想归档", 0.5), 8);
 })();

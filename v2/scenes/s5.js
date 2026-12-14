@@ -19,9 +19,9 @@
   const bad = mk(wa, "path", { d: "M900 400 l180 180 m0 -180 l-180 180", class: "xp" }); draw(bad, t3 + .9, .35, ease.fall); camShake(t3 + 1.25, 10);
 
   // ---- B 主检出目录不动，主干长出六个 worktree（5.4-5.11） ----
-  const t4 = T(5, "我现在的规矩", -0.2);
+  const t4 = T(5, "我的做法很固定", -0.2);
   cam(t4 - .3, t4 + 1.4, { cx: B.x + 330, cy: B.y + 450 }, 1.45, ease.camera, .4);
-  const tt = T(5, "最新的主干", -1.0); cam(tt, tt + 1.2, { cx: B.cx, cy: B.cy }, 1.0);
+  const tt = T(5, "最新主干", -1.0); cam(tt, tt + 1.2, { cx: B.cx, cy: B.cy }, 1.0);
   const main = folder(wb, 100, 160, 420, 230, "主检出目录", { tone: "ink" });
   pop(main, t4 + .1, { from: .6, dy: 60 });
   const lock = pill(wb, 100, 420, "不切分支 不写代码", { size: 34, tone: "accent", h: 64 });
@@ -33,8 +33,8 @@
     const x2 = mk(wb, "path", { d: `M${x + 10} ${y + 10} l160 100 m0 -100 l-160 100`, class: "xp" }); draw(x2, T(5, "既不切分支", .4) + i * .2, .3, ease.fall);
   });
   // 主干与提交点
-  const trunk = mk(wb, "path", { d: "M620 230 H1860", class: "lnA" }); draw(trunk, T(5, "最新的主干", -0.8), .7);
-  [0, 1, 2, 3, 4].forEach((i) => { const d = mk(wb, "circle", { cx: 700 + i * 280, cy: 230, r: 16, class: i == 4 ? "fa" : "fgray" }); pop({ a: d, w: 32, h: 32 }, T(5, "最新的主干", -0.8) + .3 + i * .1, { from: .3 }); });
+  const trunk = mk(wb, "path", { d: "M620 230 H1860", class: "lnA" }); draw(trunk, T(5, "最新主干", -0.8), .7);
+  [0, 1, 2, 3, 4].forEach((i) => { const d = mk(wb, "circle", { cx: 700 + i * 280, cy: 230, r: 16, class: i == 4 ? "fa" : "fgray" }); pop({ a: d, w: 32, h: 32 }, T(5, "最新主干", -0.8) + .3 + i * .1, { from: .3 }); });
   const tw = T(5, "git worktree", -0.2);
   const pos6 = [0, 1, 2, 3, 4, 5].map((i) => ({ x: 560 + (i % 3) * 430, y: 370 + Math.floor(i / 3) * 250 }));
   pos6.forEach(({ x, y }, i) => { const ln = P(wb, `M1840 230 C 1840 300 ${x + 190} 300 ${x + 190} ${y}`, "lnB"); draw(ln, tw + i * .22, .55); });

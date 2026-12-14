@@ -67,7 +67,7 @@
   tl.to(ring.a, { rotation: 360, svgOrigin: `${B.x + 1410} ${B.y + 360}`, duration: 1.2, ease: ease.process }, tp + .3);
   mt.forEach((t, i) => { const dot = t.r.querySelector("circle"); tl.to(dot, { fill: i === 0 ? "#b5432f" : "#2f5d7c", duration: .2 }, tp + 1.1 + i * .08); });
   // 子会话傻等
-  const tw = T(1, "傻等", -0.5);
+  const tw = T(1, "还在等", -0.5);
   cam(tw, tw + .9, { cx: B.x + 790, cy: B.y + 530 }, 1.2);
   const cw = win(wb, 160, 470, 780, 330, "子会话 3");
   pop(cw, tw, { from: .7, dy: 60 });
@@ -82,12 +82,12 @@
   pop(tk, tw + .3, { from: .7 });
   const pause = comp(wb, 1190, 620, 100, 100);
   R(pause.r, 18, 14, 22, 72, "fa", 6); R(pause.r, 60, 14, 22, 72, "fa", 6);
-  const tstop = T(1, "早就停了", -0.3);
+  const tstop = T(1, "早停了", -0.3);
   pop(pause, tstop, { from: .2 });
   const dash = mk(wb, "path", { d: "M1050 620 H950", class: "lnS" });
   packet(wb, dash, tw + .8, 1.4, { r: 8, cls: "fb" });
   // 主会话队列积压
-  const tm = T(1, "积压", -2.4);
+  const tm = T(1, "堆了", -2.4);
   cam(tm, tm + 1.0, { cx: B.x + 1880, cy: B.y + 560 }, 1.12);
   const q = win(wb, 1500, 250, 760, 640, "主会话 · 队列", { light: true });
   pop(q, tm + .1, { from: .8, dx: 120 });
@@ -98,8 +98,8 @@
     mk(m.r, "circle", { cx: 48, cy: 48, r: 16, class: "fg" }); checkPath(m.r, 40, 48, "tickW", .5);
     TX(m.r, 86, 60, s, 34, "t", "start");
     if (i === 2) R(m.r, 0, 0, 688, 96, "hlRing", 14);
-    dropIn(m, T(1, "积压") + .2 + i * .55, 330, .45);
-    reactShake(q, T(1, "积压") + .2 + i * .55 + .45, 5);
+    dropIn(m, T(1, "堆了") + .2 + i * .55, 330, .45);
+    reactShake(q, T(1, "堆了") + .2 + i * .55 + .45, 5);
   });
   const un = pill(wb, 1960, 168, "没处理", { size: 34, tone: "accent", h: 64 });
   pop(un, T(1, "没处理", -0.5), { from: .3, dy: 30 });
@@ -109,7 +109,7 @@
   cam(t3, t3 + 1.1, { cx: Cc.x + 1060, cy: Cc.y + 300 }, 1.0, ease.camera, .25);
   const main = paper(wc, 240, 100, 1260, 330, "主会话 · 归档前检查", { tone: "ink" });
   pop(main, t3 + .5, { from: .8, dy: 50 });
-  const rows = [["后台任务", "没有", T(1, "没有后台任务", -0.6)], ["未合并的 PR", "没有", T(1, "没合并的PR", -0.8)]];
+  const rows = [["后台任务", "没有", T(1, "没后台任务", -0.6)], ["未合并的 PR", "没有", T(1, "未合并的PR", -0.8)]];
   rows.forEach(([a, b, t], i) => {
     const y = 120 + i * 100;
     TX(main.r, 50, y, a, 42, "t", "start");
