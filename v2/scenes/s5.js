@@ -48,7 +48,7 @@
     const a = dot(wb, x + 320, y + 70, 36, String(i + 1), "blue"); pop(a, T(5, "只归一个会话", -0.2) + i * .1, { from: .3 });
   });
   const t10 = T(5, "同时改代码", -0.4);
-  trees.forEach(({ f }, i) => { const cur = P(f.r, `M40 ${60} h80`, "lnB"); draw(cur, t10 + i * .1, .5); loop(t10 + .6 + i * .1, SEG(5).end, (v) => gsap.set(cur, { opacity: Math.sin(v * 9) > 0 ? 1 : .3 })); });
+  trees.forEach(({ f }, i) => { const cur = P(f.r, `M40 ${74} h80`, "lnB"); draw(cur, t10 + i * .1, .5); loop(t10 + .6 + i * .1, SEG(5).end, (v) => gsap.set(cur, { opacity: Math.sin(v * 9) > 0 ? 1 : .3 })); });
   const t11 = T(5, "互不干扰", -0.4);
   cam(t11, t11 + 1.2, { cx: B.cx + 40, cy: B.cy + 60 }, .94);
   trees.forEach(({ f }, i) => reactSway(f, t11 + .3 + i * .05, 0));

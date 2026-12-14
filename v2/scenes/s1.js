@@ -39,8 +39,8 @@
 
   // ===== 镜头 2：额度用完，会话被打断 =====
   const tq = T(1, "额度", -0.4);
-  cam(tq, tq + 1.0, { cx: B.x + 720, cy: B.y + 330 }, 1.25);
-  TX(wb, 160, 170, "用量额度", 38, "m", "start");
+  cam(tq, tq + 1.0, { cx: B.x + 720, cy: B.y + 285 }, 1.25);
+  TX(wb, 300, 170, "用量额度", 38, "m", "start");
   R(wb, 160, 196, 1100, 70, "meterOut", 35);
   const fill = R(wb, 160, 196, 1100, 70, "meterFill", 35);
   gsap.set(fill, { transformOrigin: "160px 231px", scaleX: 0 });

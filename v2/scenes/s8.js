@@ -40,7 +40,7 @@
   hl(B5, 100, 160, 420, 230, C("5.4-5.5", 0.441), 1.1, 18); hl(B5, 100, 420, 420, 64, C("5.4-5.5", 0.734), 1.0, 30);
   packet(B5, hidden(B5, "M700 230 H1840"), C("5.6-5.7", 0.334), 1.5, { r: 13, cls: "fa" });
   for (let i = 0; i < 6; i++) hl(B5, 560 + (i % 3) * 430 - 6, 370 + Math.floor(i / 3) * 250 - 6, 392, 202, C("5.9", 0.08) + i * .42, .6, 18);
-  for (let i = 0; i < 6; i++) { const x = 560 + (i % 3) * 430, y = 370 + Math.floor(i / 3) * 250; [0, 1].forEach((k) => draw(P(B5, `M${x + 30} ${y + 84 + k * 22} h${150 - k * 50}`, "lnB"), C("5.10", 0.043) + i * .15 + k * .12, .4)); }
+  for (let i = 0; i < 6; i++) { const x = 560 + (i % 3) * 430, y = 370 + Math.floor(i / 3) * 250; [0, 1].forEach((k) => draw(P(B5, `M${x + 30} ${y + 30 + k * 18} h${150 - k * 50}`, "lnB"), C("5.10", 0.043) + i * .15 + k * .12, .4)); }
   // ---- 第 6 段 ----
   const A6 = S(0, 5), B6 = S(1, 5), C6 = S(2, 5), D6 = S(3, 5);
   hl(A6, 60, 170, 360, 600, C("6.3", 0.07), 1.2, 18); hl(A6, 1000, 690, 600, 190, C("6.3", 0.44), 1.0, 22);
@@ -156,7 +156,7 @@
   const nb = pill(C1b, 1480, 470, "主会话不能归档", { size: 44, tone: "accent", h: 76 }); pop(nb, C("1.13", .12), { from: .4, dy: 40 });
   const one2 = pill(A2, 700, 470, "一个地方 一件事", { size: 52, tone: "accent", h: 84 }); pop(one2, C("2.10", .3), { from: .4, dy: 40 });
   const F3b = S(5, 2);
-  [["任务卡", 480], ["覆盖表", 860]].forEach(([s2, x], i) => { const pp = pill(F3b, x, 565, s2, { size: 36, tone: ["blue", "green"][i], h: 62 }); pop(pp, C("3.23", .15 + i * .22), { from: .4, dy: 30 }); });
+  [["任务卡", 480], ["覆盖表", 860]].forEach(([s2, x], i) => { const pp = pill(F3b, x, 600, s2, { size: 36, tone: ["blue", "green"][i], h: 62 }); pop(pp, C("3.23", .15 + i * .22), { from: .4, dy: 30 }); });
   hl(F3b, 1500, 590, 240, 100, C("3.23", .78), 1.4, 28);
   const pa4 = pill(C4, 380, 900, "要报告 用 sub agent", { size: 38, tone: "blue", h: 68 }); pop(pa4, C("4.25", .1), { from: .4, dy: 30 });
   const pb4 = pill(C4, 900, 900, "要协作 用 team", { size: 38, tone: "accent", h: 68 }); pop(pb4, C("4.26", .1), { from: .4, dy: 30 });
@@ -166,8 +166,6 @@
   [["索引 15KB 内", 150, "accent"], ["留一个真身", 520, "blue"], ["改前先搜", 860, "green"]].forEach(([s2, x, tn], i) => { const pp = pill(D6, x, 840, s2, { size: 38, tone: tn, h: 68 }); pop(pp, C("6.17", .1 + i * .3), { from: .4, dy: 30 }); });
   const lastp = pill(B7, 700, 640, "就从这一条开始", { size: 36, tone: "green", h: 62 }); pop(lastp, C("7.11", .15), { from: .4, dy: 30 });
   // ---- 补闷区间（edge 版）----
-  [0, 1, 2].forEach((i) => { const d = doc(F3b, 445 + i * 420, 700, 90, 110, { lines: 2 }); const t = C("3.22", .12 + i * .24); pop(d, t, { from: .4, dy: 20 }); moveTo(d, t + .3, .8, 35 - i * 420, -330); out(d, t + 1.05, .25, { to: 0 }); });
-  [0, 1].forEach((i) => { const d = doc(F3b, 500 + i * 380, 500, 100, 120, { tone: "accent", lines: 2 }); const t = C("3.23", .2 + i * .25); pop(d, t, { from: .4, dy: 20 }); moveTo(d, t + .3, .8, 1000 - i * 380, 80); out(d, t + 1.05, .25, { to: 0 }); });
   const A4c = S(0, 3);
   [0, 1, 2].forEach((i) => { const d = doc(A4c, 700, 250 + i * 150, 100, 120, { lines: 2 }); const t = C("4.3", .14 + i * .2); pop(d, t, { from: .4, dx: -30 }); moveTo(d, t + .3, .8, 380, 0); out(d, t + 1.2, .25, { to: 0 }); });
   const B4c = S(1, 3);

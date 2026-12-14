@@ -158,11 +158,11 @@
     const c = tab(wf, 300 + i * 420, 690, 380, 84, "子会话 " + (i + 1), { tone: "blue" }); pop(c, t23 + .3 + i * .15, { from: .4, dy: 40 });
     const g = tab(wf, 300 + i * 420, 810, 380, 76, "孙会话", { tone: "blue" }); pop(g, t23 + .6 + i * .15, { from: .4, dy: 40 });
     const ln = P(wf, `M${490 + i * 420} 774 V810`, "lnB"); draw(ln, t23 + .5 + i * .15, .25);
-    spinner(wf, 640 + i * 420 + 60, 732, 14, "lnB", t23 + .6, t23 + 3.4);
+    const sp = spinner(wf, 640 + i * 420 + 60, 732, 14, "lnB", t23 + .6, t23 + 3.4); c.sp = sp.g;
     return c;
   });
   const doneT = T(3, "全收尾", 0.4);
-  gk.forEach((c, i) => { const dotc = c.r.querySelector("circle"); tl.to(dotc, { fill: "#1f9d73", duration: .2 }, doneT + i * .25); reactPress(c, doneT + i * .25, 6); });
+  gk.forEach((c, i) => { const dotc = c.r.querySelector("circle"); tl.to(dotc, { fill: "#1f9d73", duration: .2 }, doneT + i * .25); tl.to(c.sp, { opacity: 0, duration: .2 }, doneT + i * .25); reactPress(c, doneT + i * .25, 6); });
   const ab = comp(wf, 1500, 590, 240, 100); shadowed(ab.r, 240, 100, 24, 6, 9); R(ab.r, 0, 0, 240, 100, "btnA", 24); TX(ab.r, 120, 66, "归档", 48, "tw");
   pop(ab, T(3, "想归档", -0.4), { from: .4, dy: 60 }); reactPress(ab, T(3, "想归档", 0.5), 8);
 })();

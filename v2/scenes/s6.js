@@ -83,6 +83,7 @@
   // ---- D 全局规矩文件怎么分流，一个真身（6.12-6.19） ----
   const t12 = T(6, "每个会话必守", -0.5);
   cam(t12 - .3, t12 + 1.4, { cx: D.cx, cy: D.cy }, 1.0, ease.camera, .4);
+  tl.to([wa, wb, wc], { opacity: 0, duration: .5, ease: ease.leave }, t12 - .1);
   const g = paper(wd, 760, 330, 640, 300, "全局规矩文件", { tone: "ink" });
   pop(g, t12 + .1, { from: .6, dy: 70 });
   row(g.body, 40, 90, 560, "每个会话都要守", 40, "t"); row(g.body, 40, 170, 560, "别处没有的规矩", 40, "t");

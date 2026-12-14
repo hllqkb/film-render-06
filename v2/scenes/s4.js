@@ -85,12 +85,13 @@
   const t19 = T(4, "别关啊", -0.2);
   const me = dot(wc, 1330, 280, 54, "我", "accent"); pop(me, t19, { from: .3 });
   const t20 = T(4, "叫不到", -0.8);
-  const err = win(wc, 1250, 530, 640, 250, "按名字叫"); pop(err, t20, { from: .6, dy: 80 });
+  const err = win(wc, 1250, 530, 600, 250, "按名字叫"); pop(err, t20, { from: .6, dy: 80 });
   tline(err, 0, "@teammate 1", t20 + .5, .4); tline(err, 1, "叫不到", t20 + 1.1, .4, { cls: "wa", prompt: false });
   const t21 = T(4, "上下文", -0.8);
   [0, 1, 2].forEach((i) => { const d = doc(wc, 140 + i * 160, 600, 120, 160, { lines: 3 }); dropIn(d, t21 + i * .12, 200, .35); out(d, t21 + 1.0 + i * .15, .4, { dy: 120, to: .3 }); });
   const t22 = T(4, "定死了", -0.3);
-  cam(t22, t22 + 1.2, { cx: Cc.cx + 300, cy: Cc.cy + 180 }, 1.0);
+  out(err, t22 - .4, .3, { to: 0 });
+  cam(t22, t22 + 1.2, { cx: Cc.cx, cy: Cc.cy }, 1.0);
   const rl = paper(wc, 700, 560, 1000, 300, "规矩", { tone: "accent" });
   pop(rl, t22 + .2, { from: .6, dy: 100 });
   row(rl.body, 40, 80, 920, "干完活：原地待命", 46, "t"); row(rl.body, 40, 170, 920, "我说关：才能关", 46, "t");
