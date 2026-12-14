@@ -65,6 +65,81 @@
 
   // ================= 第二轮：按 GPT 配音真实时间补闷区间，每个事件对应那句话的一个意思 =================
   const lineIn = (par, d, t, dur, w = 5) => { const q = mk(par, "path", { d, fill: "none", stroke: "#fbf7ee", "stroke-width": w, "stroke-linecap": "round" }); draw(q, t, dur); return q; };
+  // 3.3「我全都另开子会话去干」：三个子会话依次另开
+  const A3b = S(0, 2);
+  [0, 1, 2].forEach((i) => { const t = tab(A3b, 1060 + i * 250, 575, 230, 56, "子会话 " + (i + 1), { tone: "blue" }); pop(t, C("3.2-3.3", 0.732 + i * .18), { from: .4, dy: -30 }); });
+  // 3.5「几份简历和问题清单去对照大代码库」：再来一份「问题清单」
+  const ql = doc(B3, 400, 680, 130, 170, { lines: 3 }); const qlb = pill(B3, 380, 630, "问题清单", { size: 30, tone: "soft", h: 52 });
+  pop(ql, C("3.5", 0.08), { from: .4, dy: 90 }); pop(qlb, C("3.5", 0.1), { from: .4, dy: 30 });
+  moveTo(ql, C("3.5", 0.62), .7, 500, -380); out(ql, C("3.5", 0.62) + .9, .3, { to: .5 }); out(qlb, C("3.5", 0.6), .3, { to: .0 });
+  // 3.6「按清单拆给六个子会话」：六条线依次送出
+  for (let i = 0; i < 6; i++) { const x = 1000 + (i % 3) * 290, y = 700 + Math.floor(i / 3) * 110; packet(B3, hidden(B3, `M1370 670 L${x + 130} ${y}`), C("3.6", 0.35) + i * .42, .6, { r: 10, cls: "fb" }); }
+  // 4.4「能拆成几块各干各的」：三块从主会话送到三个 sub agent
+  const A4 = S(0, 3);
+  [0, 1, 2].forEach((i) => { const b = pill(A4, 130 + i * 200, 560, "一块", { size: 32, tone: "soft", h: 56 }); pop(b, C("4.3-4.4", 0.033 + i * .12), { from: .4, dy: 30 }); moveTo(b, C("4.3-4.4", 0.255) + i * .15, .7, 870 - i * 200, -520 + i * 190 + 40 - 40); out(b, C("4.3-4.4", 0.255) + i * .15 + .75, .25, { to: 0 }); });
+  // 4.5「只要一份报告，那就用 sub agent」：sub agent 打勾
+  draw(checkPath(A4, 320, 750, "okp", 1.4), C("4.3-4.4", 0.882), .4);
+  // 4.6「在主会话后台跑」
+  const bg = pill(A4, 1000, 90, "后台跑", { size: 32, tone: "blue", h: 56 }); pop(bg, C("4.5", 0.08), { from: .4, dy: -20 }); out(bg, C("4.5", 0.85), .3, { to: 0 });
+  // 4.8「我想在屏幕上看它们怎么干活」：我看向 iTerm 窗口
+  const me4 = dot(B4, 170, 700, 45, "我", "accent"); pop(me4, C("4.7", 0.1), { from: .3 });
+  const ar4 = arrow(B4, 225, 690, 770, 640, "lnA"); draw(ar4, C("4.7", 0.35), .5, ease.process, .1);
+  // 4.9「那就上 agent team」：三个节点圈成一个 team
+  const tbox = comp(B4, 170, 140, 500, 330); R(tbox.r, 0, 0, 500, 330, "taskDash", 30); pop(tbox, C("4.8", 0.05), { from: .85 });
+  const tpill = pill(B4, 380, 60, "agent team", { size: 34, tone: "accent", h: 60 }); pop(tpill, C("4.8", 0.2), { from: .4, dy: -20 });
+  // 4.13「主窗格从 87 列缩到 42 列」：宽度条
+  const wbar = comp(B4, 800, 845, 1000, 28); R(wbar.r, 0, 0, 1000, 28, "meterOut", 14); const wf = R(wbar.r, 0, 0, 1000, 28, "meterFillG", 14); gsap.set(wf, { transformOrigin: "0px 14px", scaleX: 1 });
+  pop(wbar, C("4.12", 0.08), { from: .8, dy: 20 });
+  const w87 = TX(B4, 800, 836, "87 列", 32, "m", "start"), w42 = TX(B4, 800, 836, "42 列", 32, "a", "start"); showAt(w87, C("4.12", 0.1)); hideAt(w87, C("4.12", 0.55)); showAt(w42, C("4.12", 0.55));
+  tl.to(wf, { scaleX: 42 / 87, duration: .8, ease: ease.process }, C("4.12", 0.45));
+  // 4.18/4.19「AI 顺手把两个 teammate 关了」「我一看就说，别关啊，打开看看」
+  const sw1 = pill(C4, 1400, 215, "别关啊", { size: 36, tone: "accent", h: 62 }); pop(sw1, C("4.18", 0.08), { from: .4, dx: -40 });
+  const sw2 = pill(C4, 1400, 295, "打开看看", { size: 36, tone: "blue", h: 62 }); pop(sw2, C("4.18", 0.45), { from: .4, dx: -40 });
+  // 6.3「索引文件，每次开会话全量加载」：八个小文件逐个被读进新会话
+  for (let i = 0; i < 8; i++) hl(A6, 480 + (i % 4) * 320 - 6, 170 + Math.floor(i / 4) * 250 - 6, 262, 232, C("6.3", 0.4) + i * .28, .5, 14);
+  // 6.4「膨胀到 157 行」：柱子里一行一行长出来
+  for (let k = 0; k < 12; k++) lineIn(B6, `M345 ${790 - k * 40} H655`, C("6.4", 0.08) + k * .28, .25);
+  // 6.6「排在后面的偏好每次都没加载进去，等于没写」
+  const nw = pill(B6, 820, 300, "等于没写", { size: 38, tone: "ink", h: 66 }); pop(nw, C("6.6", 0.62), { from: .4, dy: 30 });
+  // 6.7「我花时间整理了一遍」
+  const tidy = pill(B6, 1200, 90, "整理了一遍", { size: 38, tone: "green", h: 66 }); pop(tidy, C("6.7", 0.05), { from: .4, dy: -30 }); out(tidy, C("6.7", 0.6), .3, { to: 0 });
+  // 6.10「已经写进全局规矩文件的就从索引里挪走」：挪过去之后卡里多出两行
+  [0, 1].forEach((i) => lineIn(C6, `M1550 ${735 + i * 26} H${1840 - i * 80}`, C("6.10", 0.62) + i * .3, .35, 4));
+  // 6.13「某类活才用到的放进 skill 或者记忆」：两个去处依次亮
+  hl(D6, 1530, 180, 190, 92, C("6.12", 0.2), 1.0, 36); hl(D6, 1530, 350, 190, 92, C("6.12", 0.55), 1.0, 36);
+  // 7.4「不超长的记忆索引和单一真身的规矩文件」
+  const m74 = comp(A7, 400, 815, 480, 24); R(m74.r, 0, 0, 480, 24, "meterOut", 12); const m74f = R(m74.r, 0, 0, 300, 24, "meterFillG", 12); gsap.set(m74f, { transformOrigin: "0px 12px", scaleX: 0 });
+  pop(m74, C("7.4", 0.22), { from: .8, dy: 20 }); tl.to(m74f, { scaleX: 1, duration: .8, ease: ease.process }, C("7.4", 0.26));
+  const p74 = pill(A7, 400, 760, "15KB 以内", { size: 30, tone: "accent", h: 52 }); pop(p74, C("7.4", 0.24), { from: .4, dy: -20 });
+  const q74 = pill(A7, 1100, 760, "只留一个真身", { size: 30, tone: "blue", h: 52 }); pop(q74, C("7.4", 0.62), { from: .4, dy: -20 });
+  draw(checkPath(A7, 1450, 765, "okp", 1.2), C("7.4", 0.8), .4);
+  // ---- 补闷区间（第二轮）：静止度检查指出的 3 秒以上不动处，补跟口播走的实物动作 ----
+  const card = (p, x, y, label, t, tone = "blue", w = 120, h = 150, ls = 28) => {
+    const d = doc(p, x, y, w, h, { lines: 3 }); pop(d, t, { from: .3, dy: 60 });
+    const l = pill(p, x - 10, y + h + 14, label, { size: ls, tone, h: 44 }); pop(l, t + .12, { from: .4, dy: 20 });
+    return { d, l };
+  };
+  // 2.4「每样东西只管一件事」：三样东西各自一张小卡
+  ["任务", "窗口", "目录"].forEach((s, i) => card(A2, 1290 + i * 130, 330, s, C("2.4-2.5", 0.147 + i * .24), ["blue", "green", "accent"][i], 110, 140));
+  // 3.6「按清单拆给六个子会话」：六张任务卡依次落下
+  for (let i = 0; i < 6; i++) { const d = doc(B3, 140 + i * 125, 650, 100, 130, { lines: 2 }); TX(d.r, 50, 108, String(i + 1), 34, "t"); dropIn(d, C("3.6", 0.1 + i * .14), 110, .4); }
+  // 3.9「先读哪篇旧笔记，去哪查，每项回答什么」：三张答案卡落在白卡下方
+  ["先读", "去查", "回答"].forEach((s, i) => card(C3, 1140 + i * 180, 590, s, C("3.10", 0.1 + i * .27), ["blue", "green", "accent"][i], 120, 150, 32));
+  // 4.6「后台跑，跑完由主会话转述结论」：三份结果从分支末端飞回主会话
+  const A4b = S(0, 3);
+  [0, 1, 2].forEach((i) => { const d = doc(A4b, 1040, 190 + i * 190, 120, 140, { tone: "accent", lines: 3 }); const t = C("4.5", 0.22 + i * .2); pop(d, t, { from: .3, dx: 40 }); moveTo(d, t + .7, .6, -330, 0); out(d, t + 1.2, .25, { to: 0 }); });
+  // 6.4「索引涨到 157 行」：新的偏好一条条掉进柱子
+  for (let i = 0; i < 8; i++) { const d = doc(B6, 345 + (i % 4) * 85, 160, 80, 100, { lines: 2 }); const t = C("6.4", .08 + i * .1); dropIn(d, t, 200, .35); moveTo(d, t + .4, .35, 0, 150); out(d, t + .72, .2, { to: 0 }); }
+  // 6.6「后面的偏好每次没加载进去」：没读到的偏好一张张飘走
+  for (let i = 0; i < 5; i++) { const d = doc(B6, 350 + i * 65, 330, 60, 80, { lines: 1 }); const t = C("6.6", .4 + i * .09); pop(d, t, { from: .5, dy: 20 }); moveTo(d, t + .3, .7, 0, -240); out(d, t + .75, .25, { to: 0 }); }
+  // 6.6「排在后面的偏好每次都没加载进去」：新会话只读到前面的行
+  const nsw = win(B6, 800, 470, 780, 340, "新会话"); gsap.set(nsw.pos, { opacity: 1 }); pop(nsw, C("6.6", 0.22), { from: .6, dy: 50 });
+  tline(nsw, 0, "读到 前面的行", C("6.6", 0.36), .5, { cls: "wg", size: 38, lh: 62 }); tline(nsw, 1, "后面的偏好 没读到", C("6.6", 0.58), .6, { cls: "wt", size: 38, lh: 62 });
+  out(nsw, C("6.6", 0.95), .25, { to: 0 });
+  // 7.8「把重复写了两遍的规矩删掉一条」：多出来的一条飞出去，再确认剩一条
+  const dup = doc(B7, 1230, 430, 150, 180, { tone: "accent", lines: 3 }); pop(dup, C("7.8", 0.16), { from: .3, dy: 40 }); moveTo(dup, C("7.8", 0.42), .6, 520, 160); out(dup, C("7.8", 0.66), .3, { to: 0 });
+  const dl = pill(B7, 1180, 640, "重复的删掉", { size: 32, tone: "accent", h: 56 }); pop(dl, C("7.8", 0.2), { from: .4, dy: 30 }); out(dl, C("7.8", 0.66), .3, { to: 0 });
+  const ok = pill(B7, 1230, 700, "只剩一条", { size: 32, tone: "green", h: 56 }); pop(ok, C("7.8", 0.78), { from: .4, dy: 30 }); out(ok, C("7.9", 0.4), .3, { to: 0 });
   // 3.2-3.3「能单独算任务、单独提PR的，一律开子会话」：三个新的子会话窗口在下方依次开出来
   [0, 1, 2].forEach((i) => { const w = win(A3, 160 + i * 340, 710, 320, 170, "会话 " + (i + 1)); gsap.set(w.pos, { opacity: 1 }); pop(w, C("3.2-3.3", .45 + i * .17), { from: .6, dy: 50 }); tline(w, 0, "开工", C("3.2-3.3", .58 + i * .17), .4, { cls: "wg", size: 32 }); });
   // 4.19「别关啊，打开看看」：两个 teammate 窗口被点开，亮起来开始干活
@@ -88,6 +163,18 @@
   const pc4 = pill(C4, 1360, 900, "完活先待命", { size: 38, tone: "green", h: 68 }); pop(pc4, C("4.26", .55), { from: .4, dy: 30 });
   for (let i = 0; i < 6; i++) hl(B5, 560 + (i % 3) * 430 - 6, 370 + Math.floor(i / 3) * 250 - 6, 392, 202, C("5.12", .1) + i * .3, .6, 18);
   hl(B5, 100, 160, 420, 230, C("5.11", .25), 1.3, 18);
-  [["索引 15KB 内", 120, "accent"], ["留一个真身", 640, "blue"], ["改前先搜", 1130, "green"]].forEach(([s2, x, tn], i) => { const pp = pill(D6, x, 840, s2, { size: 38, tone: tn, h: 68 }); pop(pp, C("6.17", .1 + i * .3), { from: .4, dy: 30 }); });
+  [["索引 15KB 内", 150, "accent"], ["留一个真身", 520, "blue"], ["改前先搜", 860, "green"]].forEach(([s2, x, tn], i) => { const pp = pill(D6, x, 840, s2, { size: 38, tone: tn, h: 68 }); pop(pp, C("6.17", .1 + i * .3), { from: .4, dy: 30 }); });
   const lastp = pill(B7, 700, 640, "就从这一条开始", { size: 36, tone: "green", h: 62 }); pop(lastp, C("7.11", .15), { from: .4, dy: 30 });
+  // ---- 补闷区间（edge 版）----
+  [0, 1, 2].forEach((i) => { const d = doc(F3b, 445 + i * 420, 700, 90, 110, { lines: 2 }); const t = C("3.22", .12 + i * .24); pop(d, t, { from: .4, dy: 20 }); moveTo(d, t + .3, .8, 35 - i * 420, -330); out(d, t + 1.05, .25, { to: 0 }); });
+  [0, 1].forEach((i) => { const d = doc(F3b, 500 + i * 380, 500, 100, 120, { tone: "accent", lines: 2 }); const t = C("3.23", .2 + i * .25); pop(d, t, { from: .4, dy: 20 }); moveTo(d, t + .3, .8, 1000 - i * 380, 80); out(d, t + 1.05, .25, { to: 0 }); });
+  const A4c = S(0, 3);
+  [0, 1, 2].forEach((i) => { const d = doc(A4c, 700, 250 + i * 150, 100, 120, { lines: 2 }); const t = C("4.3", .14 + i * .2); pop(d, t, { from: .4, dx: -30 }); moveTo(d, t + .3, .8, 380, 0); out(d, t + 1.2, .25, { to: 0 }); });
+  const B4c = S(1, 3);
+  const band = mk(B4c, "rect", { x: 1260, y: 160, width: 620, height: 640, rx: 22, fill: "#b8442f", opacity: 0 });
+  tl.fromTo(band, { x: 620, opacity: 0 }, { x: 0, opacity: .16, duration: .9, ease: ease.process }, C("4.12", .4));
+  tl.to(band, { opacity: 0, duration: .4 }, C("4.12", .95));
+  for (let i = 0; i < 6; i++) { const x = 560 + (i % 3) * 430, y = 370 + Math.floor(i / 3) * 250; const pp = pill(B5, x + 230, y + 130, "会话 " + (i + 1), { size: 28, tone: "blue", h: 46 }); pop(pp, C("5.10", .05 + i * .14), { from: .4, dy: -20 }); }
+  const dA = doc(D6, 1000, 690, 110, 140, { lines: 3 }), dB = doc(D6, 1180, 690, 110, 140, { tone: "accent", lines: 3 });
+  pop(dA, C("6.17", .3), { from: .4, dy: 30 }); pop(dB, C("6.17", .4), { from: .4, dy: 30 }); moveTo(dB, C("6.17", .6), .6, -180, 0); out(dB, C("6.17", .8), .25, { to: 0 }); draw(checkPath(D6, 1060, 650, "okp", 1.5), C("6.17", .88), .3);
 })();

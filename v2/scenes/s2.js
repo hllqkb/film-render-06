@@ -18,7 +18,7 @@
   const tc = T(2, "想明白", -0.2);
   wins.forEach((c, i) => out(c, tc + i * .06, .4, { dx: (i % 2 ? 1 : -1) * 1400, dy: (i % 3 - 1) * 260, to: .8 }));
   // 2.4 一个容器装一件事
-  const t4 = T(2, "每样东西", -0.6);
+  const t4 = Math.min(T(2, "每样东西", -0.6), tc + 0.5);
   cam(t4 - .2, t4 + 1.0, { cx: A.cx, cy: A.cy - 20 }, 1.3);
   const box = paper(w, 660, 250, 600, 400, "一个地方", { tone: "ink" });
   pop(box, t4, { from: .7, dy: 70 });

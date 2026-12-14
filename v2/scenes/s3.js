@@ -93,9 +93,10 @@
   dropIn(stamp, t12 + .7, 340, .35); camShake(t12 + 1.05, 8);
   const tv = T(3, "推翻", -0.5);
   const cross = mk(wd, "path", { d: "M180 170 L980 440 M980 170 L180 440", class: "xp" }); draw(cross, tv, .4, ease.fall);
-  out(stamp, tv + .5, .4, { dy: 60, to: .7 });
+  out(stamp, tv + .5, .4, { dy: 60, to: 0 });
   camShake(tv + .45, 10);
   const t13 = T(3, "一个仓库", -0.3);
+  out(sm, t13 - .2, .35, { to: 0 }); tl.to(cross, { opacity: 0, duration: .3 }, t13 - .2);
   const repos = [0, 1, 2].map((i) => {
     const f = folder(wd, 1060 + i * 260, 160 + (i % 2) * 40, 230, 160, "仓库 " + (i + 1), { tone: i === 0 ? "accent" : "ink" });
     pop(f, t13 + i * .15, { from: .4, dy: 50 });

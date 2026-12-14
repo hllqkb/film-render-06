@@ -5,9 +5,9 @@
   const wa = G(world, A.x, A.y), wb = G(world, B.x, B.y), wc = G(world, Cc.x, Cc.y);
 
   // ---- A sub agent：拆块各干各的，只回一份报告（4.1-4.6） ----
-  enter(4, { cx: A.cx, cy: A.cy }, 1.0);
+  enter(4, { cx: A.cx, cy: A.cy }, 1.0, 1.0);
   const mw = win(wa, 100, 190, 700, 520, "主会话");
-  pop(mw, S0 + .1, { from: .7, dx: -200 });
+  pop(mw, S0 + .45, { from: .7, dx: -200 });
   tline(mw, 0, "这个活能拆成几块", S0 + .9, .9);
   const pa = pill(wa, 140, 780, "sub agent", { size: 38, tone: "blue", h: 72 }); pop(pa, T(4, "sub agent", -0.3), { from: .4, dy: 40 });
   const pb = pill(wa, 450, 780, "agent team", { size: 38, tone: "accent", h: 72 }); pop(pb, T(4, "agent team", -0.3), { from: .4, dy: 40 });
@@ -85,7 +85,7 @@
   const t19 = T(4, "别关啊", -0.2);
   const me = dot(wc, 1330, 280, 54, "我", "accent"); pop(me, t19, { from: .3 });
   const t20 = T(4, "叫不到", -0.8);
-  const err = win(wc, 1140, 400, 700, 260, "按名字叫"); pop(err, t20, { from: .6, dy: 80 });
+  const err = win(wc, 1250, 530, 640, 250, "按名字叫"); pop(err, t20, { from: .6, dy: 80 });
   tline(err, 0, "@teammate 1", t20 + .5, .4); tline(err, 1, "叫不到", t20 + 1.1, .4, { cls: "wa", prompt: false });
   const t21 = T(4, "上下文", -0.8);
   [0, 1, 2].forEach((i) => { const d = doc(wc, 140 + i * 160, 600, 120, 160, { lines: 3 }); dropIn(d, t21 + i * .12, 200, .35); out(d, t21 + 1.0 + i * .15, .4, { dy: 120, to: .3 }); });
