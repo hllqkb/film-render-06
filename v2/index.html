@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Wen"; src: local("LXGW WenKai"), local("LXGWWenKai-Regular"), local("霞鹜文楷"), local("Songti SC"), local("Noto Serif CJK SC"); font-weight: 400 900; }
+      :root {
+        /* 白鹭主题（取自 ~/.claude/themes/bailu.json 的实际色值） */
+        --ground: #f6f1e7; --ground2: #ede5d6; --ink: #22201c; --ink2: #3b372f; --muted: #6b665c; --soft: #d9cdb8;
+        --accent: #b5432f; --accentSoft: #f3dcd6; --blue: #2f5d7c; --blueSoft: #dbe6ed; --green: #4f6b2a; --greenSoft: #e3ead2; --amber: #8a6414;
+        --win: #1d1b17; --winLine: #38342c; --wt: #e8dfcc; --wm: #a39a88;
+        --paper: #fbf7ee; --paperStroke: #22201c; --sw: 4; --shadow: rgba(34,32,28,.14);
+        --font: "Wen", "LXGW WenKai", "Songti SC", serif; --mono: "Wen", "LXGW WenKai Mono", "LXGW WenKai", monospace;
+      }
+      /* 风格 B：夜墨（白鹭夜墨版，深底浅线） */
+      svg[data-style="B"] { --ground: #1d1b17; --ground2: #2a2721; --ink: #e8dfcc; --muted: #a39a88; --soft: #4a453a; --paper: #2a2721; --paperStroke: #e8dfcc; --shadow: rgba(0,0,0,.35); --win: #11100e; --winLine: #38342c; --accent: #d9694f; --accentSoft: #4a2a22; --blue: #6fa3c4; --green: #a9c27a; }
+      svg[data-style="B"] .bgdot { fill: #38342c; } svg[data-style="B"] .pillSoft, svg[data-style="B"] .tabA, svg[data-style="B"] .folder, svg[data-style="B"] .meterOut { fill: #2a2721; } svg[data-style="B"] .tw { fill: #1d1b17; } svg[data-style="B"] .rowline { stroke: #38342c; }
+      /* 风格 C：彩块（无描边，大色块，色带卡片） */
+      svg[data-style="C"] { --paperStroke: transparent; --sw: 0; --shadow: rgba(34,32,28,.12); --ground: #d3e0e8; --ground2: #bfd1dc; --paper: #fffdf8; --win: #1b2a36; --winLine: #2f4556; --soft: #a9bccb; }
+      svg[data-style="C"] .bgdot { fill: #b6c9d6; } svg[data-style="C"] .paper, svg[data-style="C"] .winL { filter: none; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+      #stage { position: absolute; inset: 0; overflow: hidden; }
+      svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; font-family: var(--font); }
+      .bgdot { fill: #d9cdb8; }
+      .t { fill: var(--ink); font-weight: 700; } .tw { fill: #fff; font-weight: 700; } .m { fill: var(--muted); font-weight: 500; } .a { fill: var(--accent); font-weight: 700; }
+      .wt { fill: var(--wt); font-family: var(--mono); font-weight: 500; } .wa { fill: var(--accent); font-family: var(--mono); font-weight: 700; } .wm { fill: var(--wm); font-weight: 500; } .wg { fill: #a9c27a; font-family: var(--mono); font-weight: 500; }
+      .sh { fill: var(--shadow); }
+      .paper { fill: var(--paper); stroke: var(--paperStroke); stroke-width: var(--sw); }
+      .win { fill: var(--win); stroke: var(--paperStroke); stroke-width: var(--sw); } .winL { fill: var(--paper); stroke: var(--paperStroke); stroke-width: var(--sw); }
+      .winLineD { fill: none; stroke: var(--winLine); stroke-width: 3; } .winLine { fill: none; stroke: var(--soft); stroke-width: 3; }
+      .dr { fill: #c8553f; } .dy { fill: #c99a2e; } .dg { fill: #7a9a44; }
+      .tab { fill: var(--paper); stroke: var(--paperStroke); stroke-width: calc(var(--sw) * .7); } .tabA { fill: #fff; stroke: var(--accent); stroke-width: 4; }
+      .paperA { fill: var(--accent); } .paperG { fill: var(--green); } .dimOver { fill: #6b665c; opacity: .85; } .meterFillG { fill: var(--green); }
+      .hiA { fill: var(--accentSoft, #f3dcd6); } .fa { fill: var(--accent); } .fb { fill: var(--blue); } .fg { fill: var(--green); } .fgray { fill: var(--soft); }
+      .bandInk { fill: var(--ink); } .bandAc { fill: var(--accent); } .bandBlue { fill: var(--blue); } .bandGreen { fill: var(--green); }
+      .fold { fill: var(--ground2); stroke: var(--paperStroke); stroke-width: calc(var(--sw) * .6); stroke-linejoin: round; }
+      .folder { fill: #fff; stroke: var(--paperStroke); stroke-width: var(--sw); stroke-linejoin: round; } .folderA { fill: var(--accentSoft); stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; }
+      .pillInk { fill: var(--ink); } .pillAc { fill: var(--accent); } .pillBlue { fill: var(--blue); } .pillGreen { fill: var(--green); } .pillSoft { fill: #fff; stroke: var(--soft); stroke-width: 3; }
+      .soft { fill: none; stroke: var(--soft); stroke-width: 6; stroke-linecap: round; } .softA { fill: none; stroke: #e3a898; stroke-width: 6; stroke-linecap: round; }
+      .ln { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .lnA { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .lnB { fill: none; stroke: var(--blue); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .lnS { fill: none; stroke: var(--soft); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 12; }
+      .okp { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .xp { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+      .miniPane { fill: #2a2721; stroke: #38342c; stroke-width: 3; } .miniLine { fill: none; stroke: #4a453a; stroke-width: 7; stroke-linecap: round; } .miniTrack { fill: #38342c; } .miniFill { fill: var(--blue); }
+      .meterOut { fill: #fff; stroke: var(--ink); stroke-width: 4; } .meterFill { fill: var(--blue); } .taskDash { fill: rgba(255,255,255,.5); stroke: var(--soft); stroke-width: 4; stroke-dasharray: 14 12; } .btnA { fill: var(--accent); } .tickW { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+      .egW { fill: #fffdf8; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; } .egL { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; } .egB { fill: var(--accent); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; } .egE { fill: var(--ink); }
+      .hlRing { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linejoin: round; }
+      .rowline { fill: none; stroke: #e4dac6; stroke-width: 3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="317.4" data-width="1920" data-height="1080">
+      <div id="stage" class="clip" data-start="0" data-duration="317.4" data-track-index="0">
+        <svg id="svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow data-layout-allow-overlap>
+          <defs id="defs">
+            <pattern id="dots" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="32" cy="32" r="3" class="bgdot" /></pattern>
+          </defs>
+          <rect x="0" y="0" width="1920" height="1080" style="fill: var(--ground)" /><g id="bgdots"><rect x="-6000" y="-4000" width="14000" height="9000" fill="url(#dots)" /></g>
+          <g id="cam"><g id="world"></g></g>
+          <defs><linearGradient id="capfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--ground)" stop-opacity="0"/><stop offset=".55" style="stop-color: var(--ground)" stop-opacity=".92"/><stop offset="1" style="stop-color: var(--ground)" stop-opacity="1"/></linearGradient></defs>
+          <g id="hud"><rect x="0" y="900" width="1920" height="180" fill="url(#capfade)" /><g id="tags"></g><g id="ip"></g><g id="caps"></g></g>
+        </svg>
+      </div>
+    </div>
+    <script src="cues.js"></script>
+    <script src="js/kit.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/parts.js"></script>
+    <script src="js/more.js"></script>
+    <script src="scenes/s1.js"></script>
+    <script src="scenes/s2.js"></script>
+    <script src="scenes/s3.js"></script>
+    <script src="scenes/s4.js"></script>
+    <script src="scenes/s5.js"></script>
+    <script src="scenes/s6.js"></script>
+    <script src="scenes/s7.js"></script>
+    <script src="scenes/s8.js"></script>
+    <script src="finish.js"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+name: render
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["v2/**", "audio/**", "timing_tts.json", ".github/workflows/render.yml"]
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HYPERFRAMES_SKIP_SKILLS: "1"
+      DO_NOT_TRACK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fonts and ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk ffmpeg
+          # LXGW WenKai (SIL OFL) from the upstream release
+          mkdir -p ~/.fonts
+          URL=$(curl -sL https://api.github.com/repos/lxgw/LxgwWenKai/releases/latest | python3 -c "import sys,json; print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name']=='LXGWWenKai-Regular.ttf'][0])")
+          curl -sL "$URL" -o ~/.fonts/LXGWWenKai-Regular.ttf
+          fc-cache -f
+          fc-list | grep -i wenkai || echo "WARNING: WenKai not found"
+      - name: Normalize loudness
+        run: |
+          # measure first, then apply gain plus a limiter to reach about -16 LUFS
+          ffmpeg -hide_banner -y -i audio/voice-raw.flac -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null - 2> ln.txt || true
+          python3 - <<'PY' > ln.args
+          import json, re
+          t = open("ln.txt").read()
+          d = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", t, re.S).group(0))
+          g = -16 - float(d["input_i"]) + 2.4
+          print(f"volume={g:.2f}dB,alimiter=limit=0.84:attack=3:release=80:level=disabled")
+          PY
+          ffmpeg -v error -y -i audio/voice-raw.flac -af "$(cat ln.args)" -ar 48000 -ac 1 audio/voice-norm.wav
+          ffmpeg -hide_banner -i audio/voice-norm.wav -af ebur128 -f null - 2>&1 | grep -A8 "Summary" || true
+      - name: Render
+        working-directory: v2
+        run: |
+          START=$(date +%s)
+          npx --yes hyperframes@0.10.39 telemetry disable || true
+          npx --yes hyperframes@0.10.39 render -o out/film.mp4 --fps 30 --quiet
+          echo "RENDER_SECONDS=$(( $(date +%s) - START ))" | tee out/render-time.txt
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of default=nw=1 out/film.mp4
+      - name: Stillness gate (Table-VideoSOP scripts/stillness.mjs, MIT)
+        working-directory: v2
+        continue-on-error: true
+        run: |
+          node tools/stillness.mjs --video out/film.mp4 --out out/stillness || true
+          ls out/stillness || true
+      - name: Mux voice-over
+        working-directory: v2
+        run: |
+          cp film.srt out/film.srt
+          mv out/film.mp4 out/film-silent.mp4
+          ffmpeg -v error -y -i out/film-silent.mp4 -i ../audio/voice-norm.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/film.mp4
+          cp ../audio/voice-norm.wav out/voice-norm.wav
+          cp ../timing_tts.json out/timing_tts.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film
+          path: v2/out
+  publish:
+    needs: film
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: film
+          path: collected
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=film-$(date -u +%Y%m%d-%H%M)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Render output" --target "$GITHUB_SHA"
+          find collected -type f -exec gh release upload "$TAG" {} --repo "$GITHUB_REPOSITORY" --clobber \;
