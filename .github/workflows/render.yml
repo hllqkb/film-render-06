@@ -22,10 +22,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk ffmpeg
-          # LXGW WenKai (SIL OFL) from the upstream release
+          # LXGW WenKai (SIL OFL) from the upstream release; authenticated API call, fail loudly if the asset is missing
           mkdir -p ~/.fonts
-          URL=$(curl -sL https://api.github.com/repos/lxgw/LxgwWenKai/releases/latest | python3 -c "import sys,json; print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name']=='LXGWWenKai-Regular.ttf'][0])")
-          curl -sL "$URL" -o ~/.fonts/LXGWWenKai-Regular.ttf
+          for n in 1 2 3; do
+            curl -fsSL -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/lxgw/LxgwWenKai/releases/latest -o rel.json && break
+            sleep 10
+          done
+          URL=$(python3 -c "import json,sys; d=json.load(open('rel.json')); u=[a['browser_download_url'] for a in d.get('assets',[]) if a['name']=='LXGWWenKai-Regular.ttf']; sys.exit('WenKai asset not found: '+str(d)[:200]) if not u else print(u[0])")
+          curl -fsSL "$URL" -o ~/.fonts/LXGWWenKai-Regular.ttf
           fc-cache -f
           fc-list | grep -i wenkai || echo "WARNING: WenKai not found"
       - name: Normalize loudness
