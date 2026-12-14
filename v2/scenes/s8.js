@@ -113,4 +113,29 @@
   const p74 = pill(A7, 400, 760, "15KB 以内", { size: 30, tone: "accent", h: 52 }); pop(p74, C("7.4", .24), { from: .4, dy: -20 });
   const q74 = pill(A7, 1100, 760, "只留一个真身", { size: 30, tone: "blue", h: 52 }); pop(q74, C("7.4", .62), { from: .4, dy: -20 });
   draw(checkPath(A7, 1450, 765, "okp", 1.2), C("7.4", .8), .4);
+  // ---- 补闷区间（第二轮）：静止度检查指出的 3 秒以上不动处，补跟口播走的实物动作 ----
+  const card = (p, x, y, label, t, tone = "blue", w = 120, h = 150, ls = 28) => {
+    const d = doc(p, x, y, w, h, { lines: 3 }); pop(d, t, { from: .3, dy: 60 });
+    const l = pill(p, x - 10, y + h + 14, label, { size: ls, tone, h: 44 }); pop(l, t + .12, { from: .4, dy: 20 });
+    return { d, l };
+  };
+  // 2.4「每样东西只管一件事」：三样东西各自一张小卡
+  ["任务", "窗口", "目录"].forEach((s, i) => card(A2, 1290 + i * 130, 330, s, C("2.4", .22 + i * .24), ["blue", "green", "accent"][i], 110, 140));
+  // 3.6「按清单拆给六个子会话」：六张任务卡依次落下
+  for (let i = 0; i < 6; i++) { const d = doc(B3, 140 + i * 125, 650, 100, 130, { lines: 2 }); TX(d.r, 50, 108, String(i + 1), 34, "t"); dropIn(d, C("3.6", .1 + i * .14), 110, .4); }
+  // 3.9「先读哪篇旧笔记，去哪查，每项回答什么」：三张答案卡
+  ["先读", "去查", "回答"].forEach((s, i) => card(C3, 1120 + i * 110, 560, s, C("3.9", .1 + i * .27), ["blue", "green", "accent"][i], 85, 110, 24));
+  // 4.6「后台跑，跑完由主会话转述结论」：三份结果从分支末端飞回主会话
+  const A4b = S(0, 3);
+  [0, 1, 2].forEach((i) => { const d = doc(A4b, 1040, 190 + i * 190, 120, 140, { tone: "accent", lines: 3 }); const t = C("4.6", .22 + i * .2); pop(d, t, { from: .3, dx: 40 }); moveTo(d, t + .7, .6, -330, 0); out(d, t + 1.2, .25, { to: 0 }); });
+  // 6.4「膨胀到 157 行」：新的偏好一条条掉进柱子
+  [0, 1, 2, 3].forEach((i) => { const d = doc(B6, 380 + i * 70, 160, 80, 100, { lines: 2 }); const t = C("6.4", .48 + i * .13); dropIn(d, t, 200, .35); moveTo(d, t + .4, .35, 0, 150); out(d, t + .72, .2, { to: 0 }); });
+  // 6.6「排在后面的偏好每次都没加载进去」：新会话只读到前面的行
+  const nsw = win(B6, 800, 500, 640, 250, "新会话"); gsap.set(nsw.pos, { opacity: 1 }); pop(nsw, C("6.6", .22), { from: .6, dy: 50 });
+  tline(nsw, 0, "读到 前面的行", C("6.6", .36), .5, { cls: "wg" }); tline(nsw, 1, "后面的偏好 没读到", C("6.6", .58), .6, { cls: "wt" });
+  out(nsw, C("6.6", .95), .25, { to: 0 });
+  // 7.8「把重复写了两遍的规矩删掉一条」：多出来的一条飞出去，再确认剩一条
+  const dup = doc(B7, 1230, 430, 150, 180, { tone: "accent", lines: 3 }); pop(dup, C("7.8", .16), { from: .3, dy: 40 }); moveTo(dup, C("7.8", .42), .6, 520, 160); out(dup, C("7.8", .66), .3, { to: 0 });
+  const dl = pill(B7, 1180, 640, "重复的删掉", { size: 32, tone: "accent", h: 56 }); pop(dl, C("7.8", .2), { from: .4, dy: 30 }); out(dl, C("7.8", .66), .3, { to: 0 });
+  const ok = pill(B7, 1230, 700, "只剩一条", { size: 32, tone: "green", h: 56 }); pop(ok, C("7.8", .78), { from: .4, dy: 30 });
 })();
