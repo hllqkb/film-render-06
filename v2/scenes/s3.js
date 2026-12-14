@@ -48,7 +48,9 @@
   const kids = [0, 1, 2, 3, 4, 5].map((i) => {
     const x = 1000 + (i % 3) * 290, y = 700 + Math.floor(i / 3) * 110;
     const t = tab(wb, x, y, 260, 80, "子会话 " + (i + 1), { tone: "blue" });
-    const ln = P(wb, `M1370 670 L${x + 130} ${y}`, "lnB"); draw(ln, t6 + i * .1, .4);
+    // 第一排线直接落在胶囊上边缘；第二排线从胶囊之间的缝里下去，不压第一排的字
+    const gx = 985 + (i % 3) * 290;
+    const ln = P(wb, i < 3 ? `M1370 670 L${x + 130} ${y}` : `M1370 670 L${gx} 688 V ${y - 14} L${x + 130} ${y}`, "lnB"); draw(ln, t6 + i * .1, .4);
     pop(t, t6 + .2 + i * .1, { from: .4, dy: -30 });
     return t;
   });
@@ -57,7 +59,7 @@
 
   // ---- C 任务卡（3.7-3.9），再接覆盖表（3.10-3.11） ----
   const t7 = T(3, "任务卡", -0.4);
-  cam(t7 - .2, t7 + 1.3, { cx: C.cx - 340, cy: C.cy + 40 }, 1.1, ease.camera, .3);
+  cam(t7 - .2, t7 + 1.3, { cx: C.cx - 220, cy: C.cy + 40 }, 1.0, ease.camera, .3);
   const card = paper(wc, 100, 170, 980, 600, "任务卡", { tone: "blue" });
   pop(card, t7 + .2, { from: .6, dx: 260, dy: -40, rot: 4 });
   const fields = [["范围", T(3, "范围", -0.3)], ["worktree 目录", T(3, "worktree目录", -0.4)], ["主会话 ID", T(3, "主会话ID", -0.2)], ["做完的标准", T(3, "做完的标准", -0.2)]];
@@ -67,9 +69,9 @@
     const bar = P(card.body, `M360 ${y + 14} H${700 + (i % 2) * 120}`, "soft"); draw(bar, t + .1, .5);
     const ck = checkPath(card.body, 880, y, "okp", 1.1); draw(ck, t + .4, .3);
   });
-  const rd = comp(wc, 1180, 200, 740, 330);
-  shadowed(rd.r, 740, 330, 20, 8, 11); R(rd.r, 0, 0, 740, 330, "paper", 20);
-  ["先读哪篇旧笔记", "去哪查", "每项回答什么"].forEach((s, i) => { TX(rd.r, 40, 80 + i * 90, s, 40, "t", "start"); const dd = doc(rd.r, 600, 40 + i * 90, 70, 60, { lines: 1 }); });
+  const rd = comp(wc, 1130, 200, 540, 330);
+  shadowed(rd.r, 540, 330, 20, 8, 11); R(rd.r, 0, 0, 540, 330, "paper", 20);
+  ["先读哪篇旧笔记", "去哪查", "每项回答什么"].forEach((s, i) => { TX(rd.r, 36, 80 + i * 90, s, 38, "t", "start"); const dd = doc(rd.r, 450, 40 + i * 90, 70, 60, { lines: 1 }); });
   pop(rd, T(3, "先读哪篇", -0.2), { from: .6, dx: 240 });
   // 覆盖表
   const t10 = T(3, "覆盖表", -0.4);
